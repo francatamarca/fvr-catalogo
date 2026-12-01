@@ -40,6 +40,7 @@ const counters = { vistos:unique.size, filas_listados:source.rows.length, agotad
   excluidos_por_peso:0, excluidos_especiales:0, nuevos:0, repuestos:0, peso_pendiente:0 };
 const agotadosAnteriores=new Set(source.conocidosAgotados || []);
 const productos=[];
+const exclusionesPorCodigo={};
 for (const r of unique.values()) {
   if (!r.available) { counters.agotados++; continue; }
   const before=prev.get(r.codigo);
@@ -52,7 +53,11 @@ for (const r of unique.values()) {
   else if (/^(?:tablet|apple ipad|ipad)\b/i.test(r.titulo)) categoria='Tablet';
   else if (/^(?:celular|smartphone|apple iphone|iphone)\b/i.test(r.titulo)) categoria='Celular';
   else if (!before && ['Celulares e SmartPhones','Celulares y SmartPhones'].includes(r.categoria)) categoria='Telefonía y accesorios';
-  if (!pasaFiltroArgentina(r.usd,categoria)) { counters.ocultos_por_piso++; continue; }
+  if (!pasaFiltroArgentina(r.usd,categoria)) {
+    exclusionesPorCodigo[r.codigo]={motivo:'piso',categoria};
+    counters.ocultos_por_piso++;
+    continue;
+  }
   const historico=historicos.get(r.codigo);
   const recuperar=!(before?.pesoKg||before?.vol)&&historico&&marca&&
     normalizar(historico.marca)===normalizar(marca)&&
@@ -60,8 +65,16 @@ for (const r of unique.values()) {
     (positivo(historico.pesoKg)||positivo(historico.vol));
   const pesoKg=recuperar&&positivo(historico.pesoKg)?historico.pesoKg:before?.pesoKg??null;
   const vol=recuperar&&positivo(historico.vol)?historico.vol:before?.vol??null;
-  if (pesoKg!=null && pesoKg>PESO_MAX_KG) { counters.excluidos_por_peso++; continue; }
-  if (esExcluidoEspecial(r.titulo,categoria)) { counters.excluidos_especiales++; continue; }
+  if (pesoKg!=null && pesoKg>PESO_MAX_KG) {
+    exclusionesPorCodigo[r.codigo]={motivo:'peso',pesoKg};
+    counters.excluidos_por_peso++;
+    continue;
+  }
+  if (esExcluidoEspecial(r.titulo,categoria)) {
+    exclusionesPorCodigo[r.codigo]={motivo:'especial',categoria};
+    counters.excluidos_especiales++;
+    continue;
+  }
   const grupo=(source.idioma==='es'&&departamentoEspanol(r.categoria))||grupoDisplay(categoria);
   // Console es el nombre portugués mostrado por la web; la tarifa PS5 utiliza Consola.
   const tituloPrecio=r.titulo.replace(/^Console\b/i,'Consola');
@@ -95,7 +108,7 @@ const now=new Set(productos.map(p=>p.codigo));
 counters.pasaron_a_sin_stock=previous.productos.filter(p=>!now.has(String(p.codigo))).length;
 const out={generado:source.capturado,stockRevisado:source.stockRevisado||source.capturado,lecturaIniciada:source.lecturaIniciada||source.capturado,publicado:new Date().toISOString(),total:productos.length,categorias:[...categories.values()].sort((a,b)=>b.cantidad-a.cantidad),
   reglasPreciosActualizadas:previous.reglasPreciosActualizadas,
-  portada:source.portada || {},fuente:{metodo:'listados públicos visibles de Madrid Center',capturado:source.capturado,categorias_validadas:source.reports.length},resumen:counters,productos};
+  portada:source.portada || {},fuente:{metodo:'listados públicos visibles de Madrid Center',capturado:source.capturado,categorias_validadas:source.reports.length},resumen:counters,productos,exclusionesPorCodigo};
 await writeFile('data/catalogo.json.tmp',JSON.stringify(out));
 await rename('data/catalogo.json.tmp','data/catalogo.json');
 await writeFile('data/sync-status.json',JSON.stringify({ok:true,...out.fuente,generado:out.generado,productosPublicados:out.total,resumen:counters},null,2));

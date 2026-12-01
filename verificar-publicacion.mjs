@@ -9,7 +9,7 @@ import {calcCarrito,reconciliarPedido,mensajePedido,COMPRA_MINIMA} from './lib/c
 import {precioFVR} from './pricing.mjs';
 import {priceView} from './lib/format.js';
 import {clientProduct} from './lib/catalogo.js';
-import {esExcluidoEspecial} from './config.mjs';
+import {esExcluidoEspecial,pasaFiltroArgentina,PESO_MAX_KG} from './config.mjs';
 
 const publicText=gunzipSync(readFileSync('data/catalogo.public.json.gz')).toString('utf8');
 const c=JSON.parse(publicText);
@@ -70,7 +70,41 @@ assert.equal((await getCatalogo()).total,c.total);
 if(process.argv[2]){
   const source=JSON.parse(readFileSync(process.argv[2],'utf8'));
   const rows=new Map(source.rows.map(r=>[r.codigo,r]));
-  assert.ok(c.productos.every(p=>rows.get(String(p.codigo))?.available===true));
+  const privado=JSON.parse(readFileSync('data/catalogo.json','utf8'));
+  assert.equal(privado.generado,source.capturado);
+  const publicados=new Map(c.productos.map(p=>[String(p.codigo),p]));
+  const importados=new Map(privado.productos.map(p=>[String(p.codigo),p]));
+  const exclusiones=new Map(Object.entries(privado.exclusionesPorCodigo??{}));
+  for(const [codigo,r] of rows){
+    const registro=importados.get(codigo);
+    const publico=publicados.get(codigo);
+    const exc=exclusiones.get(codigo);
+    if(!r.available){
+      assert.ok(!registro&&!publico&&!exc,'Producto no comprable incluido: '+codigo);
+      continue;
+    }
+    assert.ok(Boolean(registro)!==Boolean(exc),'Falta importar el código o hay una exclusión contradictoria: '+codigo);
+    if(registro){
+      assert.equal(registro.madridUSD,r.usd,'Costo de origen distinto: '+codigo);
+      assert.equal(Boolean(publico),!registro.ocultoAR,'Visibilidad pública distinta de la regla FVR: '+codigo);
+      if(publico){
+        const precioEsperado=JSON.parse(JSON.stringify(clientProduct(registro,true).precio));
+        assert.deepEqual(publico.precio,precioEsperado,'Precio público distinto: '+codigo);
+      }
+      continue;
+    }
+    assert.ok(!publico,'Exclusión comercial publicada: '+codigo);
+    const valida=(
+      (exc.motivo==='piso'&&typeof exc.categoria==='string'&&!pasaFiltroArgentina(r.usd,exc.categoria))||
+      (exc.motivo==='peso'&&Number.isFinite(exc.pesoKg)&&exc.pesoKg>PESO_MAX_KG)||
+      (exc.motivo==='especial'&&typeof exc.categoria==='string'&&esExcluidoEspecial(r.titulo,exc.categoria))
+    );
+    assert.ok(valida,'Exclusión comercial sin justificar: '+codigo);
+  }
+  for(const codigo of new Set([...publicados.keys(),...importados.keys(),...exclusiones.keys()])){
+    assert.equal(rows.get(codigo)?.available,true,'Código sin origen comprable: '+codigo);
+  }
+  console.log('OK: '+rows.size+' códigos del proveedor conciliados con FVR.');
   for(const p of c.productos.filter(p=>/^consol(?:a|e)?\b/i.test(p.titulo)&&/playstation\s*5|\bps5\b/i.test(p.titulo))){
     const final=Math.ceil(rows.get(p.codigo).usd+110);
     assert.equal(p.precio.via,'fija');assert.equal(priceView(p).main,final);
