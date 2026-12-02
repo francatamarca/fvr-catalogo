@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-01T16:39:35.722Z",
-  "usdt": 1740.54,
+  "generado": "2026-12-02T18:00:49.250Z",
+  "usdt": 1732.456,
   "origen": "PUERTO IGUAZU (3370)",
   "destino": "SAN SALVADOR DE JUJUY (4607)",
   "regla": "domicilio+5USD o sucursal+10USD, declarado 100000, pago en destino",
@@ -52,19 +52,19 @@
       "kg": 12,
       "ars_dom": 51999.99,
       "ars_suc": 41000,
-      "usd": 35
+      "usd": 36
     },
     {
       "kg": 15,
       "ars_dom": 51999.99,
       "ars_suc": 41000,
-      "usd": 35
+      "usd": 36
     },
     {
       "kg": 20,
       "ars_dom": 51999.99,
       "ars_suc": 41000,
-      "usd": 35
+      "usd": 36
     },
     {
       "kg": 25,
@@ -94,7 +94,7 @@
       "kg": 60,
       "ars_dom": 145999.99,
       "ars_suc": 120000,
-      "usd": 89
+      "usd": 90
     }
   ]
 }
