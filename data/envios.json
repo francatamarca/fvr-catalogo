@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-03T14:47:14.995Z",
-  "usdt": 1748.952,
+  "generado": "2026-12-04T14:39:17.859Z",
+  "usdt": 1742.076,
   "origen": "PUERTO IGUAZU (3370)",
   "destino": "SAN SALVADOR DE JUJUY (4607)",
   "regla": "domicilio+5USD o sucursal+10USD, declarado 100000, pago en destino",
@@ -8,8 +8,8 @@
   "voluminosos_a_cotizar": true,
   "max_peso_bulto_kg": 50,
   "sonda_volumetrica": {
-    "dom": 135000,
-    "suc": 108999.99
+    "dom": 145000,
+    "suc": 119000
   },
   "tabla": [
     {
@@ -20,81 +20,81 @@
     },
     {
       "kg": 2,
-      "ars_dom": 31000.01,
-      "ars_suc": 23000.01,
-      "usd": 23
+      "ars_dom": 33000,
+      "ars_suc": 25000,
+      "usd": 24
     },
     {
       "kg": 3,
-      "ars_dom": 31000.01,
-      "ars_suc": 23000.01,
-      "usd": 23
+      "ars_dom": 33000,
+      "ars_suc": 25000,
+      "usd": 24
     },
     {
       "kg": 5,
-      "ars_dom": 31000.01,
-      "ars_suc": 23000.01,
-      "usd": 23
+      "ars_dom": 33000,
+      "ars_suc": 25000,
+      "usd": 24
     },
     {
       "kg": 7,
-      "ars_dom": 35000,
-      "ars_suc": 26000,
-      "usd": 26
+      "ars_dom": 37000.01,
+      "ars_suc": 28000.01,
+      "usd": 27
     },
     {
       "kg": 10,
-      "ars_dom": 35000,
-      "ars_suc": 26000,
-      "usd": 26
+      "ars_dom": 37000.01,
+      "ars_suc": 28000.01,
+      "usd": 27
     },
     {
       "kg": 12,
-      "ars_dom": 51999.99,
-      "ars_suc": 41000,
-      "usd": 35
+      "ars_dom": 55000.01,
+      "ars_suc": 44000,
+      "usd": 37
     },
     {
       "kg": 15,
-      "ars_dom": 51999.99,
-      "ars_suc": 41000,
-      "usd": 35
+      "ars_dom": 55000.01,
+      "ars_suc": 44000,
+      "usd": 37
     },
     {
       "kg": 20,
-      "ars_dom": 51999.99,
-      "ars_suc": 41000,
-      "usd": 35
+      "ars_dom": 55000.01,
+      "ars_suc": 44000,
+      "usd": 37
     },
     {
       "kg": 25,
-      "ars_dom": 71000,
-      "ars_suc": 57000,
-      "usd": 46
+      "ars_dom": 76000,
+      "ars_suc": 62000,
+      "usd": 49
     },
     {
       "kg": 30,
-      "ars_dom": 71000,
-      "ars_suc": 57000,
-      "usd": 46
+      "ars_dom": 76000,
+      "ars_suc": 62000,
+      "usd": 49
     },
     {
       "kg": 40,
-      "ars_dom": 96000,
-      "ars_suc": 80000,
-      "usd": 60
+      "ars_dom": 104000,
+      "ars_suc": 87000,
+      "usd": 65
     },
     {
       "kg": 50,
-      "ars_dom": 121000,
-      "ars_suc": 101000.01,
-      "usd": 75
+      "ars_dom": 131000,
+      "ars_suc": 110999.99,
+      "usd": 81
     },
     {
       "kg": 60,
-      "ars_dom": 145999.99,
-      "ars_suc": 120000,
-      "usd": 89
+      "ars_dom": 158000,
+      "ars_suc": 132000,
+      "usd": 96
     }
   ]
 }
