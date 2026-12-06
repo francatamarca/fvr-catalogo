@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T14:39:17.859Z",
-  "usdt": 1742.076,
+  "generado": "2026-12-06T01:35:35.197Z",
+  "usdt": 1775,
   "origen": "PUERTO IGUAZU (3370)",
   "destino": "SAN SALVADOR DE JUJUY (4607)",
   "regla": "domicilio+5USD o sucursal+10USD, declarado 100000, pago en destino",
@@ -8,7 +8,7 @@
   "voluminosos_a_cotizar": true,
   "max_peso_bulto_kg": 50,
   "sonda_volumetrica": {
-    "dom": 145000,
+    "dom": 150000,
     "suc": 119000
   },
   "tabla": [
@@ -16,7 +16,7 @@
       "kg": 1,
       "ars_dom": 30000,
       "ars_suc": 21999.99,
-      "usd": 23
+      "usd": 22
     },
     {
       "kg": 2,
@@ -40,61 +40,61 @@
       "kg": 7,
       "ars_dom": 37000.01,
       "ars_suc": 28000.01,
-      "usd": 27
+      "usd": 26
     },
     {
       "kg": 10,
       "ars_dom": 37000.01,
       "ars_suc": 28000.01,
-      "usd": 27
+      "usd": 26
     },
     {
       "kg": 12,
-      "ars_dom": 55000.01,
+      "ars_dom": 54999.99,
       "ars_suc": 44000,
-      "usd": 37
+      "usd": 36
     },
     {
       "kg": 15,
-      "ars_dom": 55000.01,
+      "ars_dom": 54999.99,
       "ars_suc": 44000,
-      "usd": 37
+      "usd": 36
     },
     {
       "kg": 20,
-      "ars_dom": 55000.01,
+      "ars_dom": 54999.99,
       "ars_suc": 44000,
-      "usd": 37
+      "usd": 36
     },
     {
       "kg": 25,
-      "ars_dom": 76000,
+      "ars_dom": 79000,
       "ars_suc": 62000,
-      "usd": 49
+      "usd": 50
     },
     {
       "kg": 30,
-      "ars_dom": 76000,
+      "ars_dom": 79000,
       "ars_suc": 62000,
-      "usd": 49
+      "usd": 50
     },
     {
       "kg": 40,
-      "ars_dom": 104000,
+      "ars_dom": 107000,
       "ars_suc": 87000,
-      "usd": 65
+      "usd": 66
     },
     {
       "kg": 50,
-      "ars_dom": 131000,
+      "ars_dom": 135000,
       "ars_suc": 110999.99,
-      "usd": 81
+      "usd": 82
     },
     {
       "kg": 60,
-      "ars_dom": 158000,
+      "ars_dom": 163000.01,
       "ars_suc": 132000,
-      "usd": 96
+      "usd": 97
     }
   ]
 }
