@@ -1,7 +1,23 @@
 {
-  "capturado": "2026-11-27",
+  "capturado": "2026-12-05",
   "fuente": "Portadas de Madrid Center en Brasil y en español, con imágenes en español cuando están disponibles",
   "items": [
+    {
+      "image": "smartfy-dic05",
+      "title": "Smartfy",
+      "detail": "Electrodomésticos, audio y más",
+      "category": "",
+      "q": "Smartfy",
+      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/buoFRtv9fpJPOD1nIbdQpKkLRvKqEtVNC2hCZ7Qv.webp"
+    },
+    {
+      "image": "armar-pc-dic05",
+      "title": "Armá tu PC",
+      "detail": "Componentes, monitores y periféricos",
+      "category": "informatica",
+      "q": "",
+      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/8GsIbV4DgwNmmHFoOVVdaD3zzFY7PF8drmz8qlCN.webp"
+    },
     {
       "image": "perfumes-nov25",
       "title": "Perfumes de nicho",
@@ -9,6 +25,14 @@
       "category": "perfumes",
       "q": "",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/HEm5HFEUO1QBBKi1cxwiYPtEIMeRBGmMzXQGVqS4.webp"
+    },
+    {
+      "image": "garmin-running-dic05",
+      "title": "Relojes Garmin",
+      "detail": "Modelos deportivos para running",
+      "category": "reloj",
+      "q": "Garmin",
+      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/5Vpx6XOM3kxADDD5jgzzTBGxKiQyXU3bZH8uiSza.webp"
     },
     {
       "image": "iphone-nov25",
@@ -25,14 +49,6 @@
       "category": "electrodomesticos",
       "q": "aire acondicionado smartfy",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/mryLMK5dJvqrbZuZnTmEuFsV6cnyLnQRtqc9Ojwr.webp"
-    },
-    {
-      "image": "notebooks-nov25",
-      "title": "Notebooks",
-      "detail": "Elegí tu notebook con envío incluido",
-      "category": "informatica",
-      "q": "notebook",
-      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/vqeq7XyBTnil5hsvrnpWXrEJI2yV5tyyBxq1zWlo.webp"
     },
     {
       "image": "karma-nov25",
