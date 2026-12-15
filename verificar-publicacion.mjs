@@ -110,7 +110,8 @@ if(process.argv[2]){
     assert.equal(p.precio.via,'fija');assert.equal(priceView(p).main,final);
     assert.equal(calcCarrito([{via:p.precio.via,precioUnit:final,qty:1}]).total,final);
   }
-  for(const id of c.portada.ofertas)assert.ok(c.productos.find(p=>p.codigo===id)?.descuento>0);
+  const ofertasEsperadas = (source.portada?.ofertas || []).map(String).filter(id => publicados.get(id)?.descuento > 0);
+  assert.deepEqual(c.portada.ofertas, ofertasEsperadas, 'La portada debe mostrar únicamente ofertas vigentes en FVR');
   if(source.idioma==='es'){
     assert.equal(c.stockRevisado,source.stockRevisado);
     assert.equal(c.categorias.length,21);
