@@ -1,5 +1,5 @@
 {
-  "capturado": "2026-12-05",
+  "capturado": "2026-12-20",
   "fuente": "Portadas de Madrid Center en Brasil y en español, con imágenes en español cuando están disponibles",
   "items": [
     {
@@ -9,6 +9,14 @@
       "category": "",
       "q": "Smartfy",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/buoFRtv9fpJPOD1nIbdQpKkLRvKqEtVNC2hCZ7Qv.webp"
+    },
+    {
+      "image": "dji-dic20",
+      "title": "DJI",
+      "detail": "Conocé toda la línea disponible",
+      "category": "",
+      "q": "DJI",
+      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/yodM5fFtLR2m2Vod7aC9pqCVIxiTKGlp5cMhlFpx.webp"
     },
     {
       "image": "armar-pc-dic05",
@@ -36,8 +44,8 @@
     },
     {
       "image": "iphone-nov25",
-      "title": "iPhone 18 Pro y Pro Max",
-      "detail": "Modelos disponibles con envío incluido",
+      "title": "iPhone 18",
+      "detail": "Consultá la disponibilidad con envío incluido",
       "category": "celulares",
       "q": "iphone 18",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/GTJjUvI54oty5nBtAQNITypsIBiPgdsagADrKyVf.webp"
@@ -57,14 +65,6 @@
       "category": "perfumes",
       "q": "Karma",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/aQRYJcGL9V39tAGzOFivFBm3be6EBuhQIiCxTiJb.webp"
-    },
-    {
-      "image": "dji-air-3s",
-      "title": "DJI Air 3S",
-      "detail": "Ver drones y versiones disponibles",
-      "category": "camaras-y-drones",
-      "q": "DJI Air 3s",
-      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/1766253317_Banner%20DJI%20copiar.webp"
     },
     {
       "image": "axxis",
