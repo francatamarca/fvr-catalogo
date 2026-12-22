@@ -121,9 +121,15 @@ if(process.argv[2]){
     assert.deepEqual(c.productos.filter(p=>/\biPhone 18\b/i.test(p.titulo)).map(p=>p.codigo).sort(),iphoneCodes);
     for(const code of ['1219463','1204612'])if(rows.get(code)?.available===false)assert.ok(!c.productos.some(p=>p.codigo===code),'No publicar el iPhone agotado '+code);
   }
-  const iphone=c.productos.find(p=>/^Celular Apple iPhone 18\b/i.test(p.titulo));
-  assert.ok(iphone,'El catálogo debe incluir los iPhone 18 de la fuente actual');
-  assert.equal(iphone.precio.final_usd,Math.ceil(rows.get(String(iphone.codigo)).usd+150));
+  // Validar todas las variantes comprables, incluso si hoy no queda ninguna.
+  const esIphone18=p=>/^Celular Apple iPhone 18\b/i.test(p.titulo);
+  const disponibles=[...rows.values()].filter(r=>r.available&&esIphone18(r));
+  assert.deepEqual(c.productos.filter(esIphone18).map(p=>String(p.codigo)).sort(),disponibles.map(r=>String(r.codigo)).sort());
+  for(const r of disponibles){
+    const iphone=publicados.get(String(r.codigo));
+    assert.equal(iphone.precio.final_usd,Math.ceil(r.usd+150));
+  }
+  assert.equal(precioFVR({titulo:'Celular Apple iPhone 18 Pro',categoria:'Celulares',usd:1415}).final_usd,1565);
   const perfume=c.productos.find(p=>p.catNombre==='Perfumes'&&rows.get(String(p.codigo))?.usd<100&&p.precio.via==='general');
   assert.equal(perfume.precio.precio_unit_usd,Math.ceil(rows.get(String(perfume.codigo)).usd*1.35));
   const hash=()=>createHash('sha256').update(readFileSync('data/catalogo.json')).digest('hex');
