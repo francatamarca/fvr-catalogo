@@ -1,5 +1,5 @@
 {
-  "capturado": "2026-12-22",
+  "capturado": "2026-12-23",
   "fuente": "Portadas de Madrid Center en Brasil y en español, con imágenes en español cuando están disponibles",
   "items": [
     {
@@ -41,6 +41,14 @@
       "category": "reloj",
       "q": "Garmin",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/5Vpx6XOM3kxADDD5jgzzTBGxKiQyXU3bZH8uiSza.webp"
+    },
+    {
+      "image": "iphone-nov25",
+      "title": "iPhone 18",
+      "detail": "Consultá la disponibilidad con envío incluido",
+      "category": "celulares",
+      "q": "iphone 18",
+      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/GTJjUvI54oty5nBtAQNITypsIBiPgdsagADrKyVf.webp"
     },
     {
       "image": "aire-nov25",
