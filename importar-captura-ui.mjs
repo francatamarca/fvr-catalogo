@@ -10,7 +10,8 @@ import { pasaFiltroArgentina, esReacondicionado, grupoDisplay, slugify, recargoP
 const sourcePath = process.argv[2];
 if (!sourcePath) throw new Error('Falta el archivo de captura completa.');
 const source = JSON.parse(await readFile(sourcePath, 'utf8'));
-if (source.next !== null || !Array.isArray(source.categoriesExpected) || source.categoriesExpected.length !== 21 ||
+if (source.next !== null || !Array.isArray(source.categoriesExpected) || source.categoriesExpected.length !== 22 ||
+    new Set(source.categoriesExpected).size!==22 || !source.categoriesExpected.includes('Lentes') ||
     !Array.isArray(source.reports) || !Array.isArray(source.rows)) throw new Error('La lectura de categorías no está terminada.');
 if (!Number.isFinite(Date.parse(source.capturado)) || Date.now() - Date.parse(source.capturado) > 24 * 3600000) throw new Error('La captura no es de las últimas 24 horas.');
 for (const name of source.categoriesExpected) {
@@ -97,7 +98,7 @@ for (const r of unique.values()) {
     ...(recuperar?{logisticaHistorica:archivoLogistica.generado}:before?.logisticaHistorica?{logisticaHistorica:before.logisticaHistorica}:{}),
     logisticaPendiente:pesoKg==null&&precio.via!=='fija',reacond:esReacondicionado(r.titulo),
     specs:before?.specs||[],precio,nuevoDesde,esNuevo,repuesto,
-    ...(before?.ocultoAR?{ocultoAR:true,ar:before.ar}:{}),
+    ...(before?.ar?{ar:before.ar}:{}),...(before?.ocultoAR!=null?{ocultoAR:before.ocultoAR}:{}),
   });
 }
 if(productos.length<Math.max(100,Math.floor(previous.productos.length*.7)))throw new Error('El resultado cae por debajo del umbral de integridad.');
@@ -107,6 +108,7 @@ for(const p of productos){if(!categories.has(p.catSlug))categories.set(p.catSlug
 const now=new Set(productos.map(p=>p.codigo));
 counters.pasaron_a_sin_stock=previous.productos.filter(p=>!now.has(String(p.codigo))).length;
 const out={generado:source.capturado,stockRevisado:source.stockRevisado||source.capturado,lecturaIniciada:source.lecturaIniciada||source.capturado,publicado:new Date().toISOString(),total:productos.length,categorias:[...categories.values()].sort((a,b)=>b.cantidad-a.cantidad),
+  ...(previous.comparacionAR?{comparacionAR:previous.comparacionAR}:{}),
   reglasPreciosActualizadas:previous.reglasPreciosActualizadas,
   portada:source.portada || {},fuente:{metodo:'listados públicos visibles de Madrid Center',capturado:source.capturado,categorias_validadas:source.reports.length},resumen:counters,productos,exclusionesPorCodigo};
 await writeFile('data/catalogo.json.tmp',JSON.stringify(out));

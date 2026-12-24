@@ -9,7 +9,7 @@ import { getCatalogo } from '../lib/catalogo';
 import {FavoritesProvider,FavoritesHeaderButton} from '../components/FavoritesContext';
 import {WhatsAppIcon} from '../components/Icons';
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'] });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: 'variable' });
 
 const RAW = 'https://raw.githubusercontent.com/francatamarca/fvr-catalogo/main';
 const OG = `${RAW}/app/opengraph-image.jpg`;

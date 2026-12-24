@@ -16,7 +16,7 @@ Conservar el archivo USD anterior con su hora real. Para nuevas referencias sin 
 
 - Usar la pestaña normal abierta de Madrid Center con las herramientas de navegador disponibles. No lanzar perfiles automatizados para continuar desafíos anti-bots: ese método fue rechazado por la revisión automática.
 - En la vista Brasil se muestran los USD de exportación. La vista Paraguay muestra guaraníes con IVA: no convertir ese precio a USD para alimentar el catálogo.
-- Abrir `/categorias`, recorrer sus 21 categorías excepto Comestíveis, seleccionar 100 por página y usar los controles de paginación visibles.
+- Abrir `/categorias`, recorrer los 22 departamentos habilitados desde el menú principal, excluyendo Comestíveis, seleccionar 100 por página y usar los controles de paginación visibles.
 - Activar botones con teclado Enter evita que el movimiento del contenido durante la carga termine abriendo una tarjeta.
 - Leer sólo las tarjetas de la vista activa; la página mantiene otra copia oculta para móvil. Extraer código, nombre, marca, USD actual, USD anterior si se muestra tachado, imágenes y disponibilidad. Los agotados muestran Esgotado y no ofrecen Agregar.
 - Guardar por lotes. Los scripts largos pueden agotar el tiempo de una llamada; trabajar con tres páginas por llamada y conservar un respaldo local fuera de este repositorio.
@@ -63,10 +63,10 @@ Ejecutar `node verificar-paginacion.mjs` y probar en navegador página1/última/
 
 ## Lectura completa de precios, stock y portada
 
-Guardar los lotes privados de las 21 categorías en una carpeta por corrida. Los lotes br-índice-página contienen el costo USD visible, código, estado de compra y precio anterior. Los lotes es-índice-página contienen código, título en español y estado. Guardar en portada.json los códigos visibles de Novedades y Ofertas de la semana.
+Guardar los lotes privados de las 22 categorías en una carpeta por corrida. Los lotes br-índice-página contienen el costo USD visible, código, estado de compra y precio anterior. Los lotes es-índice-página contienen código, título en español y estado. Guardar en portada.json los códigos visibles de Novedades y Ofertas de la semana.
 
 Ejecutar `node conciliar-lotes.mjs carpeta-de-lotes captura-completa.json stock-anterior.json`. El último argumento es opcional. Se comprueban los totales, la última página, la antigüedad y los estados de ambos idiomas. Luego importar, sanear y verificar con `node verificar-publicacion.mjs captura-completa.json`. Revisar también los banners activos en la portada en español.
 
 ## Control del buscador público
 
-Además de las 21 categorías, consultar en BR y ES las búsquedas Óculos (21), JBL (22), playstation (23) e iphone 18 (24). Guardar lotes con esos índices, nombre de la consulta y el mismo formato que los departamentos. El buscador puede incluir variantes sin departamento. Comparar por código, corroborar las diferencias con la ficha y conservar los horarios reales. Usar conciliar-lotes.mjs de la versión actual con la captura completa anterior como tercer argumento. En el informe, adicionales indica cuántas filas provienen del buscador y se incluyen en el total de cada categoría. Revisar la consulta antes de dar de baja un artículo que deja de aparecer. Omitir del carrusel los avisos de horario del local del proveedor.
+Desde el 24/12, guardar Lentes (Óculos, departamento 1006) con índice 25, además de los 21 departamentos originales (0 a 20). Las búsquedas complementarias siguen siendo necesarias porque hay modelos fuera del menú. En ambos idiomas consultar en BR y ES las búsquedas Óculos (21), JBL (22), playstation (23) e iphone 18 (24). Guardar lotes con esos índices, nombre de la consulta y el mismo formato que los departamentos. El buscador puede incluir variantes sin departamento. Comparar por código, corroborar las diferencias con la ficha y conservar los horarios reales. Usar conciliar-lotes.mjs de la versión actual con la captura completa anterior como tercer argumento. En el informe, adicionales indica cuántas filas provienen del buscador y se incluyen en el total de cada categoría. Revisar la consulta antes de dar de baja un artículo que deja de aparecer. Omitir del carrusel los avisos de horario del local del proveedor.

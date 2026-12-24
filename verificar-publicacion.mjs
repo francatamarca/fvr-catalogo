@@ -114,7 +114,10 @@ if(process.argv[2]){
   assert.deepEqual(c.portada.ofertas, ofertasEsperadas, 'La portada debe mostrar únicamente ofertas vigentes en FVR');
   if(source.idioma==='es'){
     assert.equal(c.stockRevisado,source.stockRevisado);
-    assert.equal(c.categorias.length,21);
+    assert.equal(c.categorias.length,22);
+    assert.deepEqual(c.categorias.map(x=>x.nombre).sort(),[...source.categoriesExpected].sort());
+    assert.deepEqual(c.productos.filter(p=>p.catSlug==='lentes').map(p=>p.codigo).sort(),
+      [...rows.values()].filter(r=>r.categoria==='Lentes'&&publicados.has(r.codigo)).map(r=>r.codigo).sort());
     assert.ok(c.productos.every(p=>!/^[-\d]+%$/.test(p.marca||'')));
     assert.ok(c.productos.every(p=>!(/\b(Feminino|Unissex|Preto|Branco|Cinza|Carregador|Cabelo|Suporte)\b/i.test(p.titulo))));
     const iphoneCodes=[...rows.values()].filter(r=>r.available&&/\biPhone 18\b/i.test(r.titulo)).map(r=>r.codigo).sort();

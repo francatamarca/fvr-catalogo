@@ -31,9 +31,13 @@ function image(src){
   const v=u.hostname==='wsrv.nl'?new URL(u.searchParams.get('url')):u;
   return v.protocol==='https:'?v.href:null;
 }
-for(let i=0;i<21;i++){
+// Los índices 21 a 24 corresponden a búsquedas. Lentes es el departamento 25.
+const departamentos=[...Array(21).keys(),25];
+for(const i of departamentos){
   const [br,es]=await Promise.all([category('br',i),category('es',i)]);
   assert.equal(br.total,es.total);
+  assert.ok(br.total>0&&es.name===br.name&&!reports.some(c=>c.category===es.name),'Revisar departamento '+i);
+  if(i===25)assert.equal(es.name,'Lentes');
   const spanish=new Map(es.data.map(r=>[r[0],r]));
   for(const r of br.data){
     const match=spanish.get(r.codigo);
@@ -51,7 +55,6 @@ const actuales=new Map(rows.map(r=>[r.codigo,r]));
 const busquedas=[];
 for(const [n,q] of consultas.entries()){
   const i=21+n;
-  if(!files.some(file=>file.startsWith('br-'+i+'-')||file.startsWith('es-'+i+'-')))continue;
   const [br,es]=await Promise.all([category('br',i),category('es',i)]);
   for(const lote of [br,es]){
     assert.equal(lote.name.replaceAll('"','').toLowerCase(),q.toLowerCase());
@@ -75,7 +78,7 @@ for(const [n,q] of consultas.entries()){
     const titulo=match[1];
     let categoria;
     if(/^Casco\b/i.test(titulo))categoria='Motociclismo';
-    else if(/^(?:[ÓO]culos|Lentes|Gafas|Anteojos)\b/i.test(titulo))categoria='Accesorios y Periféricos';
+    else if(/^(?:[ÓO]culos|Lentes|Gafas|Anteojos)\b/i.test(titulo))categoria='Lentes';
     else if(/^(?:Speaker|Caja de Sonido|Parlante|Caixa de Som|Auricular|Fone de Ouvido)\b/i.test(titulo))categoria='Audio';
     else if(/^(?:Consol[ae]?|Control)\b/i.test(titulo)&&/playstation/i.test(titulo))categoria='Gamer';
     else if(/^Celular\b/i.test(titulo))categoria='Celulares y SmartPhones';
@@ -95,7 +98,7 @@ for(const [n,q] of consultas.entries()){
   busquedas.push({q,br:br.total,es:es.total,adicionales});
 }
 for(const p of history.rows||[]){
-  if(p.busqueda&&p.available)assert.ok(actuales.has(p.codigo),'Revisar antes de retirar el código de buscador '+p.codigo);
+  if((p.busqueda||p.categoria==='Lentes')&&p.available)assert.ok(actuales.has(p.codigo),'Revisar antes de retirar el código de buscador '+p.codigo);
 }
 for(const codigo of [...home.novedades,...home.ofertas]){
   assert.ok(actuales.has(codigo),'Verificar destacado fuera de los listados: '+codigo);
