@@ -1,5 +1,5 @@
 {
-  "capturado": "2026-12-24",
+  "capturado": "2026-12-26",
   "fuente": "Portadas de Madrid Center en Brasil y en español, con imágenes en español cuando están disponibles",
   "items": [
     {
@@ -9,6 +9,14 @@
       "category": "",
       "q": "Smartfy",
       "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/buoFRtv9fpJPOD1nIbdQpKkLRvKqEtVNC2hCZ7Qv.webp"
+    },
+    {
+      "image": "lentes-dic26",
+      "title": "Lentes",
+      "detail": "Conocé los modelos disponibles",
+      "category": "lentes",
+      "q": "",
+      "sourceUrl": "https://dados.sfo3.cdn.digitaloceanspaces.com/banners/uUSZzA4w0cr6OQnBYoCGCmSbPHiP15JH7KNncE0S.webp"
     },
     {
       "image": "dji-dic20",
