@@ -82,6 +82,7 @@ for(const [n,q] of consultas.entries()){
     else if(/^(?:Speaker|Caja de Sonido|Parlante|Caixa de Som|Auricular|Fone de Ouvido)\b/i.test(titulo))categoria='Audio';
     else if(/^(?:Consol[ae]?|Control)\b/i.test(titulo)&&/playstation/i.test(titulo))categoria='Gamer';
     else if(/^Celular\b/i.test(titulo))categoria='Celulares y SmartPhones';
+    else if(/^Bater[ií]a JBL Battery \d+\b/i.test(titulo))categoria='Accesorios y Periféricos';
     const report=reports.find(c=>c.category===categoria);
     assert.ok(report,'Revisar categoría de '+r.codigo);
     // Algunos anteojos sólo incluyen la marca dentro del título.
